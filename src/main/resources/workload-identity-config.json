@@ -1,0 +1,16 @@
+{
+  "universe_domain": "googleapis.com",
+  "type": "external_account",
+  "audience": "//iam.googleapis.com/projects/548333974526/locations/global/workloadIdentityPools/mcp-dev-soldev-fusion-o/providers/sd-fusionauth",
+  "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+  "token_url": "https://sts.googleapis.com/v1/token",
+  "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/mcp-hl7-rhapsody-dev-o@mcp-dpy-hst-clstr-o-a4d8.iam.gserviceaccount.com:generateAccessToken",
+  "credential_source": {
+    "url": "http://localhost:8080/token/fusionauth",
+    "headers": {},
+    "format": {
+      "type": "json",
+      "subject_token_field_name": "access_token"
+    }
+  }
+}
