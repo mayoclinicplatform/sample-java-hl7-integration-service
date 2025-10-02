@@ -1,31 +1,20 @@
-// package com.samplesolutiondev.sample_solution_dev.config;
+package com.samplesolutiondev.sample_solution_dev.config;
 
-// import org.springframework.boot.context.properties.ConfigurationProperties;
-// import org.springframework.context.annotation.Configuration;
+import java.util.Map;
 
-// @Configuration
-// @ConfigurationProperties(prefix = "pubsub")
-// public class PubSubConfig {
-    
-//     private Subscription subscription = new Subscription();
-    
-//     public Subscription getSubscription() {
-//         return subscription;
-//     }
-    
-//     public void setSubscription(Subscription subscription) {
-//         this.subscription = subscription;
-//     }
-    
-//     public static class Subscription {
-//         private String name = "your-subscription-name";
-        
-//         public String getName() {
-//             return name;
-//         }
-        
-//         public void setName(String name) {
-//             this.name = name;
-//         }
-//     }
-// }
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+
+import lombok.Data;
+
+@Configuration
+@ConfigurationProperties(prefix = "pubsub")
+@Data
+public class PubSubConfig {
+
+    private Map<String, String> subscriptions = Map.of(
+        "adt", "adt-subscription-name",
+        "orm", "orm-subscription-name",
+        "oru", "oru-subscription-name"
+    );
+}

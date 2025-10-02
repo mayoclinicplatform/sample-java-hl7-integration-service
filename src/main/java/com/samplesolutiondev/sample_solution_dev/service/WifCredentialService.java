@@ -15,14 +15,14 @@ import com.google.auth.oauth2.ExternalAccountCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 
 @Service
-public class WifGoogleCredentialService {
-    private static final Logger logger = LoggerFactory.getLogger(WifGoogleCredentialService.class);
+public class WifCredentialService {
+    private static final Logger logger = LoggerFactory.getLogger(WifCredentialService.class);
     
     private final ResourceLoader resourceLoader;
     private final String workloadIdentityConfigFile;
     private final AtomicReference<GoogleCredentials> currentCredentials;
 
-    public WifGoogleCredentialService(
+    public WifCredentialService(
         ResourceLoader resourceLoader,
         @Value("${gcp.workload-identity-config-file}") String workloadIdentityConfigFile) {
 
