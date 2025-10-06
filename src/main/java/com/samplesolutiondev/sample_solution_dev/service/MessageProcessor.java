@@ -89,7 +89,6 @@ public class MessageProcessor {
         ProjectSubscriptionName subscription =
             ProjectSubscriptionName.of(projectId, subscriptionName);
         
-        // Create a message receiver
         MessageReceiver receiver = new MessageReceiver() {
             @Override
             public void receiveMessage(PubsubMessage message, AckReplyConsumer consumer) {
@@ -97,12 +96,10 @@ public class MessageProcessor {
             }
         };
         
-        // Configure executor for parallel processing
         ExecutorProvider executorProvider = InstantiatingExecutorProvider.newBuilder()
             .setExecutorThreadCount(4)
             .build();
         
-        // Create subscriber
         Subscriber subscriber = Subscriber.newBuilder(subscription, receiver)
             .setCredentialsProvider(() -> {
                 try {
@@ -121,7 +118,6 @@ public class MessageProcessor {
         
         subscribers.put(subscriptionName, subscriber);
 
-        // Start the subscriber
         subscriber.startAsync().awaitRunning();
         logger.info("Pub/Sub subscriber started successfully for subscription: {}", subscriptionName);
     }

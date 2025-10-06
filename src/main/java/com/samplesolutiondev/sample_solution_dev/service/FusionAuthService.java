@@ -23,6 +23,9 @@ public class FusionAuthService {
     @Value("${fusionauth.token-url}")
     private String tokenUrl;
 
+    @Value("${fusionauth.wif.entity-id}")
+    private String wifEntityId;
+
     /**
      * Get FusionAuth access token (full response)
      */
@@ -31,7 +34,7 @@ public class FusionAuthService {
 
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
         formData.add("grant_type", "client_credentials");
-        formData.add("scope", "target-entity:"+ clientId +":read");
+        formData.add("scope", "target-entity:"+ wifEntityId);
         formData.add("client_id", clientId);
         formData.add("client_secret", clientSecret);
 
