@@ -1,7 +1,7 @@
 {
   "universe_domain": "googleapis.com",
   "type": "external_account",
-  "audience": "//iam.googleapis.com/projects/<GCP_PROJECT_ID>/locations/global/workloadIdentityPools/<WORKLOAD_IDENTITY_POOL_ID>/providers/<WORKLOAD_IDENTITY_PROVIDER>",
+  "audience": "//iam.googleapis.com/projects/<<GCP_PROJECT_ID>>/locations/global/workloadIdentityPools/<<WORKLOAD_IDENTITY_POOL_ID>>/providers/<<WORKLOAD_IDENTITY_PROVIDER>>",
   "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
   "token_url": "https://sts.googleapis.com/v1/token",
   "credential_source": {
